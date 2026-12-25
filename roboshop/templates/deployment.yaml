@@ -6,8 +6,7 @@ spec:
     replicas: {{ .Values.replicaCount }}
     selector:
         matchLabels:
-            labels:
-                app: {{ .Release.Name }}-nginx
+            app: {{ .Release.Name }}-nginx
     template:
         metadata:
             labels:
