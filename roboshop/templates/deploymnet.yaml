@@ -1,0 +1,29 @@
+appiVersion: apps/v1
+kind: deployment
+metadata:
+    name: {{ .Release.Name }}-nginx
+spec:
+    replicas: {{ .Values.replicaCount }}
+    selector:
+        matchLabels:
+            labels:
+                app: {{ .Release.Name }}-nginx
+    template:
+        metadata:
+            labels:
+                app: {{ .Release.Name }}-nginx
+                
+        spec:
+            containers:
+            - name: nginx
+              image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+              imagePullPolicy: {{ .Values.image.pullPolicy }}
+              ports:
+              - containerPort: 80
+              envFrom:
+              - configMapRef:
+                    name: {{ .Release.Name }}-config
+
+
+                
+
