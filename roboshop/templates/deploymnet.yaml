@@ -1,5 +1,5 @@
 appiVersion: apps/v1
-kind: deployment
+kind: Deployment
 metadata:
     name: {{ .Release.Name }}-nginx
 spec:
